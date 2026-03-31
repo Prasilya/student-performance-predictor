@@ -1,31 +1,36 @@
 import streamlit as st
 import pandas as pd
-import pickle
+from sklearn.linear_model import LinearRegression
 
-# Load model
-import os
+# Load dataset
+data = pd.read_csv("data.csv")
 
-model_path = os.path.join(os.getcwd(), "model.pkl")
+# Train model inside app
+X = data[['Hours', 'Attendance', 'Previous_Score']]
+y = data['Final_Score']
 
-with open(model_path, "rb") as f:
-    model = pickle.load(f)
+model = LinearRegression()
+model.fit(X, y)
 
-st.title("🎓 Student Performance Predictor")
+# UI
+st.set_page_config(page_title="Student Predictor", page_icon="🎓")
 
-st.write("Enter student details:")
+st.markdown("<h1 style='text-align: center; color: #4CAF50;'>🎓 Student Performance Predictor</h1>", unsafe_allow_html=True)
+
+st.write("### Enter Student Details")
 
 # Inputs
-hours = st.slider("Study Hours", 0, 12, 5)
-attendance = st.slider("Attendance (%)", 0, 100, 75)
-previous = st.slider("Previous Score", 0, 100, 60)
+hours = st.slider("📘 Study Hours", 0, 12, 5)
+attendance = st.slider("📊 Attendance (%)", 0, 100, 75)
+previous = st.slider("📝 Previous Score", 0, 100, 60)
 
 # Prediction
-if st.button("Predict"):
+if st.button("🚀 Predict"):
     prediction = model.predict([[hours, attendance, previous]])
 
     if prediction[0] >= 75:
-        st.success(f"Excellent! Score: {prediction[0]:.2f}")
+        st.success(f"🌟 Excellent Performance! Score: {prediction[0]:.2f}")
     elif prediction[0] >= 50:
-        st.info(f"Average Score: {prediction[0]:.2f}")
+        st.info(f"🙂 Average Performance: {prediction[0]:.2f}")
     else:
-        st.error(f"Needs Improvement: {prediction[0]:.2f}")
+        st.error(f"⚠️ Needs Improvement: {prediction[0]:.2f}")

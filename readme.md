@@ -1,22 +1,20 @@
-# Student Performance Predictor 🎓
+# 🎓 Student Performance Predictor
 
-## Description
-This project predicts student performance based on study hours, attendance, and previous scores using Machine Learning.
+## 📌 Description
+This project predicts student performance using Machine Learning.
 
-## Technologies Used
-- Python
-- Pandas
-- Scikit-learn
-- Matplotlib
-
-## Features
-- Predict final score
-- Simple ML model
+## 🚀 Features
+- Predict student score
+- Interactive Streamlit UI
 - Data visualization
+- Accuracy calculation
 
-## How to Run
-1. Install libraries:
-   pip install pandas scikit-learn matplotlib
+## 🛠️ Technologies
+- Python
+- Scikit-learn
+- Streamlit
+- Pandas
 
-2. Run:
-   python main.py
+## ▶️ Run Project
+pip install -r requirements.txt  
+streamlit run app.py
